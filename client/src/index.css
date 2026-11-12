@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/fraunces';
+
+/*
+ * AutoCart design system — "Sorrel" editorial identity.
+ *
+ * Palette (dominant): sage green #9CAF88 · warm off-white #F7F5EF · tomato red #E8412C
+ * Warm off-white carries the page; sage carries brand moments (feature bands, selected
+ * states, requirement checks); tomato is reserved for primary CTAs and restrained highlights.
+ * Editorial serif (Fraunces) for expressive headlines; Inter for everything functional.
+ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+
+  /* Warm off-white surfaces */
+  --color-canvas: #f7f5ef;
+  --color-surface: #fcfbf7;
+  --color-sunken: #efebdf;
+
+  /* Deep natural ink */
+  --color-ink: #232a20;
+  --color-ink-soft: #5a6152;
+  --color-ink-muted: #848b7b;
+  --color-ink-faint: #a9af9f;
+
+  /* Sage — primary brand color */
+  --color-accent: #9caf88;
+  --color-accent-strong: #6f8258;
+  --color-accent-vivid: #7e9168;
+  --color-accent-soft: #e3e9d7;
+  --color-accent-faint: #f0f2e8;
+  --color-on-accent: #232a20;
+
+  /* Tomato — primary CTAs and restrained highlights */
+  --color-cta: #e8412c;
+  --color-cta-strong: #c93620;
+  --color-cta-soft: #fbe9e5;
+
+  /* Semantic status colors (stay on-palette) */
+  --color-success: #5f7a4a;
+  --color-success-soft: #e3e9d7;
+  --color-warning: #9c6b1e;
+  --color-warning-soft: #f6eedd;
+  --color-danger: #e8412c;
+  --color-danger-soft: #fbe9e5;
+
+  /* Refined warm borders */
+  --color-line: #e4e1d5;
+  --color-line-strong: #d3cfbe;
+
+  /* Soft, warm shadows */
+  --shadow-card: 0 1px 2px rgb(35 42 32 / 0.03), 0 4px 14px rgb(35 42 32 / 0.04);
+  --shadow-lift: 0 2px 4px rgb(35 42 32 / 0.04), 0 12px 32px rgb(35 42 32 / 0.07);
+  --shadow-pop: 0 4px 8px rgb(35 42 32 / 0.05), 0 24px 56px rgb(35 42 32 / 0.1);
+
+  /* Softly rounded */
+  --radius-card: 14px;
+  --radius-control: 9px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cta);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

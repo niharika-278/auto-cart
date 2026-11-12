@@ -1,0 +1,12 @@
+{
+  "name": "autocart",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AutoCart — AI-native autonomous shopping agent (Your intent. Its intelligence. Your approval.)",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck"
+  }
+}

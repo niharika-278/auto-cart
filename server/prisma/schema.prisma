@@ -1,0 +1,135 @@
+// AutoCart — Prisma schema.
+//
+// SQLite is used for local development (no local PostgreSQL dependency);
+// the models below are written to be portable: to switch to PostgreSQL,
+// change the datasource provider/url and run `prisma db push`.
+//
+// Note: JSON-shaped data is stored in String (TEXT) columns and
+// serialized/deserialized at the service layer — this keeps the schema
+// valid across SQLite and PostgreSQL without relying on native JSON.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// ── Shopping ─────────────────────────────────────────────────
+
+/// One autonomous shopping task, driven by the agent state machine.
+model ShoppingSession {
+  id                      String   @id @default(cuid())
+  /// Agent state-machine status, e.g. REQUEST_RECEIVED, PRODUCT_DISCOVERY,
+  /// AWAITING_USER_APPROVAL, PAYMENT_CONFIRMED… (validated in code)
+  status                  String   @default("REQUEST_RECEIVED")
+  /// The user's original natural-language shopping request
+  rawRequest              String
+  /// Serialized ShoppingIntent extracted by the AI layer
+  intentJson              String?
+  budgetAmount            Float?
+  budgetCurrency          String?
+  /// Serialized recommendation payload (selected product + rationale)
+  recommendationJson      String?
+  recommendationProductId String?
+  products                SessionProduct[]
+  messages                Message[]
+  approval                Approval?
+  payment                 PaymentTransaction?
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
+
+/// Chat-style messages: user input, agent replies, clarifications, activity.
+model Message {
+  id        String          @id @default(cuid())
+  sessionId String
+  session   ShoppingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  /// "user" | "agent" | "system"
+  role      String
+  /// "text" | "clarification" | "activity" | "error"
+  kind      String
+  content   String
+  metaJson  String?
+  createdAt DateTime        @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
+/// A product discovered via Channel3 within a session (normalized snapshot).
+model SessionProduct {
+  id          String          @id @default(cuid())
+  sessionId   String
+  session     ShoppingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  c3ProductId String
+  title       String
+  brand       String?
+  imageUrl    String?
+  productUrl  String?
+  merchant    String?
+  price       Float?
+  currency    String?
+  /// Full normalized product snapshot (serialized JSON)
+  rawJson     String
+  /// Serialized MatchScore breakdown + requirement evaluation
+  evaluationJson String?
+  /// null = not yet evaluated; true/false = passes mandatory requirements
+  isEligible  Boolean?
+  createdAt   DateTime        @default(now())
+
+  @@unique([sessionId, c3ProductId])
+  @@index([sessionId])
+}
+
+/// Explicit user purchase approval (the human-in-the-loop gate).
+model Approval {
+  id              String          @id @default(cuid())
+  sessionId       String          @unique
+  session         ShoppingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  productId       String
+  /// APPROVED | REJECTED | CANCELLED | PENDING
+  decision        String          @default("PENDING")
+  /// Price shown to the user when they approved (for change detection)
+  priceAtApproval Float
+  currency        String
+  createdAt       DateTime        @default(now())
+  decidedAt       DateTime?
+}
+
+/// A PayPal Sandbox transaction (created → captured/failed/cancelled).
+model PaymentTransaction {
+  id            String          @id @default(cuid())
+  sessionId     String          @unique
+  session       ShoppingSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  approvalId    String?
+  /// PayPal Orders API order id
+  paypalOrderId String?         @unique
+  /// PayPal capture/transaction id after successful capture
+  captureId     String?
+  /// CREATED | BUYER_APPROVED | COMPLETED | FAILED | CANCELLED
+  status        String          @default("CREATED")
+  amount        Float
+  currency      String
+  /// Title of the AutoCart Demo Store item (disclosed demo purchase)
+  demoStoreItem String?
+  errorMessage  String?
+  /// Raw PayPal order/capture response snapshot for the receipt view
+  rawJson       String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+// ── Preferences ──────────────────────────────────────────────
+
+/// Single-user demo preferences (id is fixed to "default").
+model Preference {
+  id              String   @id @default("default")
+  preferredBrands String? // JSON array
+  defaultBudget   Float?
+  currency        String   @default("USD")
+  categories      String? // JSON array
+  notes           String?
+  updatedAt       DateTime @updatedAt
+}
