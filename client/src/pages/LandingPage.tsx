@@ -11,32 +11,35 @@ const steps = [
 export function LandingPage() {
   return (
     <div>
-      {/* Hero — warm off-white, editorial serif headline */}
-      <section className="mx-auto w-full max-w-6xl px-4 pb-20 pt-16 text-center sm:px-6 sm:pt-24">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
-          AI-native commerce
-        </p>
-        <h1 className="mx-auto mt-5 max-w-3xl text-balance font-serif text-5xl font-medium leading-[1.08] tracking-tight sm:text-6xl">
-          Shopping should feel effortless.
-        </h1>
-        <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink-soft">
-          Tell AutoCart what you need. Your personal AI shopping agent researches, compares and
-          finds the right product — while you stay in control of every payment.
-        </p>
-        <div className="mt-9 flex items-center justify-center gap-5">
-          <Link
-            to="/shop"
-            className="inline-flex items-center gap-2 rounded-control bg-cta px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:bg-cta-strong hover:shadow-lift"
-          >
-            Start Shopping
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-          <a
-            href="#how-it-works"
-            className="text-sm font-medium text-ink-soft underline decoration-line-strong underline-offset-4 transition hover:text-ink"
-          >
-            See how it works
-          </a>
+      {/* Hero — dusk vending machines backdrop under a soft off-white veil */}
+      <section className="relative w-full bg-cover bg-center bg-[url('/hero-vending.png')]">
+        <div className="absolute inset-0 bg-[#f6f1e3]/80" aria-hidden />
+        <div className="relative mx-auto w-full max-w-6xl px-4 pb-24 pt-20 text-center sm:px-6 sm:pb-32 sm:pt-28">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
+            AI-native commerce
+          </p>
+          <h1 className="mx-auto mt-5 max-w-3xl text-balance font-serif text-5xl font-medium leading-[1.08] tracking-tight sm:text-6xl">
+            Shopping should feel effortless.
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-ink-soft">
+            Tell AutoCart what you need. Your personal AI shopping agent researches, compares and
+            finds the right product — while you stay in control of every payment.
+          </p>
+          <div className="mt-9 flex items-center justify-center gap-5">
+            <Link
+              to="/shop"
+              className="inline-flex items-center gap-2 rounded-control bg-cta px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:bg-cta-strong hover:shadow-lift"
+            >
+              Start Shopping
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <a
+              href="#how-it-works"
+              className="text-sm font-medium text-ink-soft underline decoration-line-strong underline-offset-4 transition hover:text-ink"
+            >
+              See how it works
+            </a>
+          </div>
         </div>
       </section>
 
