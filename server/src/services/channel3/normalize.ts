@@ -55,6 +55,11 @@ export function selectBestOffer(offers: C3Offer[]): { offer: C3Offer | null; inS
   return { offer: sorted[0] ?? null, inStock: false };
 }
 
+/** Upgrade insecure image URLs — https pages block http images (mixed content). */
+function httpsUpgrade(url: string): string {
+  return url.replace(/^http:\/\//i, 'https://');
+}
+
 export function normalizeProduct(product: C3Product): NormalizedProduct {
   const { offer, inStock } = selectBestOffer(product.offers ?? []);
   const images = product.images ?? [];
@@ -66,7 +71,7 @@ export function normalizeProduct(product: C3Product): NormalizedProduct {
     title: product.title,
     brand: product.brands?.[0]?.name ?? null,
     description: product.description ?? null,
-    imageUrl: mainImage?.cleaned_url ?? mainImage?.url ?? null,
+    imageUrl: mainImage ? httpsUpgrade(mainImage.cleaned_url ?? mainImage.url) : null,
     productUrl: offer?.url ?? null,
     merchant: offer?.domain ?? null,
     price: offer?.price.price ?? null,
