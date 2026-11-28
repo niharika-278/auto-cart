@@ -47,6 +47,7 @@ export function ProductCard({
               alt={product.title}
               className="h-full w-full object-cover"
               loading="lazy"
+              referrerPolicy="no-referrer"
               onError={(e) => {
                 ;(e.target as HTMLImageElement).style.display = 'none'
               }}

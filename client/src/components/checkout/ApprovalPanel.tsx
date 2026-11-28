@@ -107,7 +107,15 @@ export function ApprovalPanel({ session }: { session: SessionDto }) {
       <div className="mt-4 flex gap-4">
         <div className="h-20 w-20 shrink-0 overflow-hidden rounded-control border border-line bg-sunken">
           {product.imageUrl ? (
-            <img src={product.imageUrl} alt="" className="h-full w-full object-cover" />
+            <img
+              src={product.imageUrl}
+              alt=""
+              className="h-full w-full object-cover"
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                ;(e.target as HTMLImageElement).style.display = 'none'
+              }}
+            />
           ) : null}
         </div>
         <div className="min-w-0 flex-1">
